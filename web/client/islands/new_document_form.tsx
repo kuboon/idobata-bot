@@ -166,17 +166,18 @@ const formStyle = css({ display: "grid", gap: "1rem" });
 const labelStyle = css({
   display: "grid",
   gap: "0.35rem",
-  fontWeight: 600,
+  fontWeight: 700,
 });
 
 const inputStyle = css({
   font: "inherit",
   fontWeight: 400,
-  padding: "0.45rem 0.6rem",
-  border: `1px solid ${color.border}`,
+  padding: "0.5rem 0.75rem",
+  border: `1px solid ${color.field}`,
   borderRadius: radius.md,
   background: color.bg,
   color: color.fg,
+  "&:hover:read-write": { borderColor: color.fg },
 });
 
 const markdownStyle = css({ fontFamily: font.mono, fontSize: "0.9rem" });

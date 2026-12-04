@@ -162,9 +162,10 @@ const rowStyle = css({
 const inputStyle = css({
   font: "inherit",
   flex: "1 1 14rem",
-  padding: "0.4rem 0.6rem",
-  border: `1px solid ${color.border}`,
+  padding: "0.5rem 0.75rem",
+  border: `1px solid ${color.field}`,
   borderRadius: radius.md,
   background: color.bg,
   color: color.fg,
+  "&:hover:read-write": { borderColor: color.fg },
 });

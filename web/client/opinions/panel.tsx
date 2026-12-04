@@ -284,7 +284,7 @@ const badgeStyle = css({
   borderRadius: "999px",
   border: `1px solid ${color.border}`,
   color: color.muted,
-  fontSize: "0.75rem",
+  fontSize: "0.875rem",
 });
 
 const moderationStyle = css({
@@ -300,7 +300,7 @@ const logStyle = css({
   margin: 0,
   paddingLeft: "1.1rem",
   color: color.muted,
-  fontSize: "0.85rem",
+  fontSize: "0.875rem",
 });
 
 const targetsStyle = css({
@@ -310,15 +310,15 @@ const targetsStyle = css({
   display: "flex",
   flexWrap: "wrap",
   gap: "0.35rem",
-  fontSize: "0.8rem",
+  fontSize: "0.875rem",
   "& > li": {
     padding: "0.1rem 0.5rem",
     border: `1px solid ${color.border}`,
     borderRadius: "999px",
   },
-  '& > li[data-stance="support"]': { borderColor: "#16a34a" },
+  '& > li[data-stance="support"]': { borderColor: color.success },
   '& > li[data-stance="objection"], & > li[data-stance="concern"]': {
-    borderColor: "#d97706",
+    borderColor: color.warning,
   },
   '& > li[data-stance="proposal"]': { borderColor: color.accent },
 });

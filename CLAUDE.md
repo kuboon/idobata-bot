@@ -309,4 +309,11 @@ deno task check    # 型チェック + lint + fmt
 - ファイル名はスネークケース（例: `dpop_test.ts`）
 - ページ/island の見た目は `@remix-run/component` の `css()` mixin と
   `web/client/tokens.ts` のトークンで書く (Tailwind / daisyUI は使わない)
+- 見た目は
+  [デジタル庁デザインシステム (DADS)](https://design.digital.go.jp/dads/)
+  に合わせる。色・角丸・影・フォーカスリングの値は `web/client/static/app.css`
+  に DADS のトークン名を添えて置き（`@digital-go-jp/design-tokens` 2.1.0 の値。
+  依存には入れていない）、色は直書きせず `tokens.ts` の名前を使う。文字の太さは
+  400 / 700、本文 16px・行間 1.7、14px 未満の文字は作らない。ダークは DADS
+  に無い ので、同じ色相の段を入れ替えて作っている
 - ブラウザへ渡るコードは `web/client/` に置き、`Deno.` を参照しない

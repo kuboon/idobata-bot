@@ -23,12 +23,9 @@
  * light and dark swap between two sets of them; `client/tokens.ts` is the TypeScript side, and holds
  * the names rather than a second copy of the values.
  *
- * The font stack and `palt` below are what makes 日本語 set properly, and they go together: the
- * stack is ordered so kana never gets drawn by a Latin font, and `palt` is what stops a line of
- * 日本語 setting with a hole after every 、. They are here rather than behind a language check
- * because they cost nothing for Latin text — a font that has no kana is never asked to draw any.
- * The document's own language is `layout.tsx`'s `<html lang>`, and it says `en` because every word
- * this template ships is English; a site writing in Japanese changes that one attribute.
+ * The palette, type and focus ring follow DADS (デジタル庁デザインシステム,
+ * https://design.digital.go.jp/dads/). `palt` below is what stops a line of 日本語 setting with a
+ * hole after every 、; it costs nothing for Latin text.
  */
 
 @layer base, rmx, app;
@@ -38,43 +35,82 @@
     color-scheme: light dark;
 
     /*
-     * A Japanese stack. The first two names cover Latin text, the next three cover 日本語, and the
-     * order is what decides which script each font draws: a browser walks the list per character,
-     * so Helvetica Neue and Arial — neither of which has kana — hand the Japanese on to Hiragino
-     * or Noto without ever being asked to fake it.
+     * DADS's typeface is Noto Sans JP, and Noto Sans Mono for code. Neither is downloaded: where
+     * Noto Sans JP is not installed (most Macs and iPhones), Hiragino draws the text instead.
      */
     --font-sans:
-      "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
-      "Noto Sans JP", sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+    --font-mono: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo,
+      Consolas, monospace;
 
-    --radius-sm: 0.3rem;
+    /* DADS border-radius-4 / -8 / -12. */
+    --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
+
+    /* DADS elevation-2 (a floating button) and -4 (a floating panel). */
+    --elevation-low: 0 2px 12px 2px rgb(0 0 0 / 0.1), 0 1px 6px 0 rgb(0 0 0 / 0.3);
+    --elevation-high: 0 6px 20px 4px rgb(0 0 0 / 0.1), 0 2px 6px 0 rgb(0 0 0 / 0.3);
 
     /* The measure every band of the shell lines up to. */
     --content-width: 44rem;
 
-    --bg: #ffffff;
-    --fg: #1f2937;
-    --muted: #6b7280;
-    --accent: #2563eb;
+    /*
+     * The palette is DADS's (デジタル庁デザインシステム, `@digital-go-jp/design-tokens` 2.1.0, MIT):
+     * the key colour is its blue, text and lines its solid grays, and the status colours its
+     * semantic ones. Each comment names the DADS token.
+     */
+    --bg: #ffffff; /* white */
+    --fg: #333333; /* solid-gray-800 */
+    --muted: #666666; /* solid-gray-600: 4.5:1 or more on --bg and --card */
+    --accent: #0017c1; /* key-900 */
+    --accent-hover: #00118f; /* key-1000 */
+    --accent-active: #000060; /* key-1200 */
+    /* Behind an outline or text button on hover. */
+    --accent-soft: #c5d7fb; /* key-200 */
     /* Text on an --accent background — dark in dark mode, where the accent is light. */
     --on-accent: #ffffff;
-    --border: #e5e7eb;
+    /* Lines that mark a part off: 3:1 on --bg, as DADS asks of non-text parts. */
+    --border: #949494; /* solid-gray-420 */
+    /* The edge of a text field. */
+    --field: #666666; /* solid-gray-600 */
     /* A raised-but-quiet surface: cards, code, callouts. */
-    --card: #f9fafb;
+    --card: #f2f2f2; /* solid-gray-50 */
+    --link: #00118f; /* blue-1000 */
+    --link-visited: #8b008b; /* magenta-900 */
+    --link-active: #c74700; /* orange-800 */
+    --success: #197a4b; /* success-2 */
+    --warning: #c74700; /* warning-orange-2 */
+    --error: #ce0000; /* error-2 */
+    /* The focus ring: DADS's, which it asks never to change. */
+    --focus-outer: #000000; /* black */
+    --focus-inner: #ffd43d; /* yellow-300 */
   }
 
+  /*
+   * DADS has no dark theme. This one keeps its hues and swaps the steps, so the contrast the light
+   * palette meets holds here too.
+   */
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b0f19;
-      --fg: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #60a5fa;
-      --on-accent: #0b0f19;
-      --border: #1f2937;
-      --card: #111827;
+      --bg: #1a1a1a; /* solid-gray-900 */
+      --fg: #f2f2f2; /* solid-gray-50 */
+      --muted: #b3b3b3; /* solid-gray-300 */
+      --accent: #9db7f9; /* blue-300 */
+      --accent-hover: #c5d7fb; /* blue-200 */
+      --accent-active: #d9e6ff; /* blue-100 */
+      --accent-soft: #000071; /* blue-1100 */
+      --on-accent: #000060; /* blue-1200 */
+      --border: #7f7f7f; /* solid-gray-500 */
+      --field: #999999; /* solid-gray-400 */
+      --card: #333333; /* solid-gray-800 */
+      --link: #9db7f9; /* blue-300 */
+      --link-visited: #ff8eff; /* magenta-300 */
+      --link-active: #ffa66d; /* orange-300 */
+      --success: #51b883; /* green-400 */
+      --warning: #ff8d44; /* orange-400 */
+      --error: #ff7171; /* red-400 */
+      --focus-outer: #ffffff;
     }
   }
 
@@ -100,18 +136,56 @@
      * so a line of 日本語 sets evenly. It inherits, which is what the `code` rule below undoes.
      */
     font-feature-settings: "palt";
-    line-height: 1.6;
+    /* DADS Std-16N-170: body text at 16px, line height 1.7. */
+    font-size: 1rem;
+    line-height: 1.7;
     color: var(--fg);
     background: var(--bg);
   }
 
+  /* DADS's link: underlined, purple once visited, a thicker line on hover, orange while pressed. */
   a {
-    color: var(--accent);
+    color: var(--link);
+    text-underline-offset: 0.1875rem;
+  }
+  a:visited {
+    color: var(--link-visited);
+  }
+  a:hover {
+    text-decoration-thickness: 0.1875rem;
+  }
+  a:active {
+    color: var(--link-active);
+    text-decoration-thickness: 1px;
   }
 
+  /*
+   * DADS's focus ring on everything that takes focus: a black outline off the edge with a yellow
+   * band inside it. It is the same everywhere so it is always recognised.
+   */
+  :focus-visible {
+    outline: 4px solid var(--focus-outer);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--focus-inner);
+  }
+
+  /* DADS weights are 400 and 700 only; headings are bold. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b,
+  th {
+    font-weight: 700;
+  }
+
+  /* DADS Std-32B-150. */
   h1 {
     font-size: 2rem;
-    line-height: 1.2;
+    line-height: 1.5;
     margin-top: 0;
   }
 
