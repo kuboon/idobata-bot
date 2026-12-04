@@ -47,7 +47,7 @@ import {
   primaryStyle,
   proseStyle,
 } from "../theme.ts";
-import { color, radius } from "../tokens.ts";
+import { color, elevation, radius } from "../tokens.ts";
 
 export interface DocumentViewProps {
   [key: string]: SerializableValue;
@@ -544,7 +544,7 @@ const tocStyle = css({
   padding: "0.5rem 0.75rem",
   border: `1px solid ${color.border}`,
   borderRadius: radius.md,
-  "& summary": { cursor: "pointer", fontWeight: 600 },
+  "& summary": { cursor: "pointer", fontWeight: 700 },
   "& ol": { listStyle: "none", margin: "0.5rem 0 0", padding: 0 },
   "& li": { paddingBlock: "0.15rem" },
   "& a": { textDecoration: "none" },
@@ -581,8 +581,8 @@ const launcherStyle = css({
   background: color.accent,
   color: color.onAccent,
   font: "inherit",
-  fontWeight: 600,
-  boxShadow: "0 0.5rem 1.5rem rgb(0 0 0 / 0.2)",
+  fontWeight: 700,
+  boxShadow: elevation.low,
   cursor: "pointer",
 });
 
@@ -604,7 +604,7 @@ const countStyle = css({
   background: color.card,
   border: `1px solid ${color.border}`,
   color: color.muted,
-  fontSize: "0.75rem",
+  fontSize: "0.875rem",
   fontWeight: 400,
 });
 
@@ -620,7 +620,7 @@ const popoverStyle = css({
   maxHeight: "min(28rem, 50vh)",
   overflowY: "auto",
   borderRadius: radius.lg,
-  boxShadow: "0 0.75rem 2rem rgb(0 0 0 / 0.25)",
+  boxShadow: elevation.high,
   cursor: "auto",
   "& > section": { margin: 0, paddingTop: "1rem" },
   "&[data-below]": { bottom: "auto", top: "calc(100% + 0.5rem)" },

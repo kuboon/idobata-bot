@@ -298,7 +298,7 @@ const badgeStyle = css({
   borderRadius: "999px",
   background: color.accent,
   color: color.onAccent,
-  fontSize: "0.75rem",
+  fontSize: "0.875rem",
 });
 
 const detailsStyle = css({
@@ -309,7 +309,7 @@ const detailsStyle = css({
   fontSize: "0.9rem",
   "& > div": { display: "flex", gap: "0.5rem" },
   "& dt": { color: color.muted },
-  "& dd": { margin: 0, fontWeight: 600 },
+  "& dd": { margin: 0, fontWeight: 700 },
 });
 
 const rowStyle = css({

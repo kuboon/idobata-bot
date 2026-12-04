@@ -28,23 +28,38 @@ import { color, radius } from "./tokens.ts";
 export const metaStyle = css({
   display: "block",
   color: color.muted,
-  fontSize: "0.85rem",
+  fontSize: "0.875rem",
   marginBlock: "0.2rem",
 });
 
-/** A filled call to action. It goes on an `<a href>`, not on a `<button>`. */
+/**
+ * A filled call to action, DADS's solid-fill button. It goes on an `<a href>`, not on a `<button>`.
+ */
 export const buttonStyle = css({
-  display: "inline-block",
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minHeight: "3rem",
   marginTop: "0.5rem",
-  padding: "0.6rem 1rem",
+  padding: "0.5rem 1rem",
   borderRadius: radius.md,
   background: color.accent,
   color: color.onAccent,
   textDecoration: "none",
-  fontWeight: 600,
-  transition: "filter 120ms ease",
-  "&:hover": { filter: "brightness(1.08)" },
-  "&:active": { transform: "translateY(1px)" },
+  textUnderlineOffset: "0.1875rem",
+  fontWeight: 700,
+  lineHeight: 1,
+  "&:visited": { color: color.onAccent },
+  "&:hover": {
+    background: color.accentHover,
+    color: color.onAccent,
+    textDecoration: "underline",
+  },
+  "&:active": {
+    background: color.accentActive,
+    color: color.onAccent,
+    textDecoration: "underline",
+  },
 });
 
 /** A bordered, slightly raised block: the home page demo, a callout, a pull-out. */
@@ -66,12 +81,13 @@ export const cardStyle = css({
  * locally, and it stops at the document.
  */
 export const proseStyle = css({
-  "& h2, & h3, & h4": { lineHeight: 1.25, marginBlock: "2rem 0.5rem" },
+  // DADS Std-24B-150, -20B-150 and -18B-160.
+  "& h2, & h3, & h4": { lineHeight: 1.5, marginBlock: "2rem 0.5rem" },
   "& h2": { fontSize: "1.5rem" },
-  "& h3": { fontSize: "1.2rem" },
+  "& h3": { fontSize: "1.25rem" },
+  "& h4": { fontSize: "1.125rem", lineHeight: 1.6 },
   "& p, & ul, & ol": { marginBlock: "1rem" },
   "& li": { marginBlock: "0.3rem" },
-  "& a": { textDecorationThickness: "1px", textUnderlineOffset: "2px" },
   // @kuboon/md wraps every heading in its own anchor link. Left to the base layer's default it
   // would paint each heading accent-blue and underline it.
   "& :is(h1, h2, h3, h4, h5, h6) a": {
@@ -109,24 +125,39 @@ export const proseStyle = css({
     padding: "0.9rem 1rem",
     borderRadius: radius.md,
     overflowX: "auto",
-    fontSize: "0.85rem",
+    fontSize: "0.875rem",
     lineHeight: 1.5,
   },
   "& pre code": { background: "none", padding: 0, fontSize: "inherit" },
 });
 
-/** A `<button>` that sits next to text: outlined by default, filled with {@link primaryStyle}. */
+/**
+ * A `<button>` that sits next to text: DADS's outline button, filled with {@link primaryStyle}.
+ * Small (DADS `sm`), with the line underlined on hover as DADS does.
+ */
 export const actionStyle = css({
   font: "inherit",
-  fontSize: "0.9rem",
+  fontSize: "0.875rem",
+  fontWeight: 700,
+  lineHeight: 1.3,
   cursor: "pointer",
-  padding: "0.4rem 0.8rem",
-  border: `1px solid ${color.border}`,
-  borderRadius: radius.md,
-  background: "transparent",
-  color: color.fg,
-  "&:hover:not(:disabled)": { borderColor: color.accent, color: color.accent },
-  "&:disabled": { opacity: 0.5, cursor: "not-allowed" },
+  minHeight: "2.25rem",
+  padding: "0.35rem 0.75rem",
+  border: "1px solid currentColor",
+  borderRadius: radius.sm,
+  background: color.bg,
+  color: color.accent,
+  textUnderlineOffset: "0.1875rem",
+  "&:hover:not(:disabled)": {
+    background: color.accentSoft,
+    color: color.accentHover,
+    textDecoration: "underline",
+  },
+  "&:active:not(:disabled)": { color: color.accentActive },
+  "&:disabled": {
+    color: color.border,
+    cursor: "not-allowed",
+  },
 });
 
 /** Composed after {@link actionStyle} to fill the button with the accent. */
@@ -135,15 +166,26 @@ export const primaryStyle = css({
   background: color.accent,
   color: color.onAccent,
   "&:hover:not(:disabled)": {
-    filter: "brightness(1.08)",
+    borderColor: color.accentHover,
+    background: color.accentHover,
     color: color.onAccent,
+  },
+  "&:active:not(:disabled)": {
+    borderColor: color.accentActive,
+    background: color.accentActive,
+    color: color.onAccent,
+  },
+  "&:disabled": {
+    borderColor: color.border,
+    background: color.border,
+    color: color.bg,
   },
 });
 
 /** A destructive action: the outline and the text, not a fill. */
 export const dangerStyle = css({
-  color: "#dc2626",
-  "&:hover:not(:disabled)": { borderColor: "#dc2626", color: "#dc2626" },
+  color: color.error,
+  "&:hover:not(:disabled)": { color: color.error },
 });
 
 /** A status line: `info`, `success`, `warning` or `error` colours the left edge. */
@@ -155,7 +197,7 @@ export const alertStyle = css({
   borderRadius: radius.md,
   background: color.bg,
   '&[data-kind="info"]': { borderInlineStartColor: color.accent },
-  '&[data-kind="success"]': { borderInlineStartColor: "#16a34a" },
-  '&[data-kind="warning"]': { borderInlineStartColor: "#d97706" },
-  '&[data-kind="error"]': { borderInlineStartColor: "#dc2626" },
+  '&[data-kind="success"]': { borderInlineStartColor: color.success },
+  '&[data-kind="warning"]': { borderInlineStartColor: color.warning },
+  '&[data-kind="error"]': { borderInlineStartColor: color.error },
 });

@@ -15,11 +15,26 @@ export const color = {
   fg: "var(--fg)",
   muted: "var(--muted)",
   accent: "var(--accent)",
+  accentHover: "var(--accent-hover)",
+  accentActive: "var(--accent-active)",
+  /** Behind an outline or text button on hover. */
+  accentSoft: "var(--accent-soft)",
   /** Text on an `accent` background — dark in dark mode, where the accent is light. */
   onAccent: "var(--on-accent)",
   border: "var(--border)",
+  /** The edge of a text field. */
+  field: "var(--field)",
   /** A raised-but-quiet surface: cards, code, callouts. */
   card: "var(--card)",
+  success: "var(--success)",
+  warning: "var(--warning)",
+  error: "var(--error)",
+} as const;
+
+/** DADS elevations: `low` for a floating button, `high` for a floating panel. */
+export const elevation = {
+  low: "var(--elevation-low)",
+  high: "var(--elevation-high)",
 } as const;
 
 export const font = {

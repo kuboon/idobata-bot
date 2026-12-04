@@ -555,7 +555,7 @@ const tabListStyle = css({
 
 const tabStyle = css({
   font: "inherit",
-  fontWeight: 600,
+  fontWeight: 700,
   padding: "0.5rem 1rem",
   border: "none",
   borderBottom: "2px solid transparent",
@@ -598,16 +598,17 @@ const editorStyle = css({
 
 const buttonsStyle = css({ display: "flex", flexWrap: "wrap", gap: "0.5rem" });
 
-const labelStyle = css({ display: "grid", gap: "0.3rem", fontWeight: 600 });
+const labelStyle = css({ display: "grid", gap: "0.3rem", fontWeight: 700 });
 
 const inputStyle = css({
   font: "inherit",
   fontWeight: 400,
-  padding: "0.4rem 0.55rem",
-  border: `1px solid ${color.border}`,
+  padding: "0.5rem 0.75rem",
+  border: `1px solid ${color.field}`,
   borderRadius: radius.md,
   background: color.bg,
   color: color.fg,
+  "&:hover:read-write": { borderColor: color.fg },
 });
 
 const statsStyle = css({ margin: 0, paddingLeft: "1.1rem" });
