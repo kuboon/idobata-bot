@@ -116,7 +116,10 @@ export function Layout(handle: Handle<LayoutProps>) {
       <html lang="ja" data-wide={props.wide ? "" : undefined}>
         <head>
           <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+          />
           <title>{props.title}</title>
           {props.description
             ? <meta name="description" content={props.description} />
